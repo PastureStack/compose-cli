@@ -134,5 +134,10 @@ ENV DAPPER_OUTPUT="bin dist"
 ENV DAPPER_ENV="TAG REPO CROSS VERSION_OVERRIDE SKIP_INTEGRATION PLATFORM_COMPAT_JAR_URL PLATFORM_COMPAT_JAR_SHA256 CATTLE_JAR_URL"
 
 WORKDIR ${DAPPER_SOURCE}
+
+# Separate current security overlay keeps the frozen build baseline reproducible.
+COPY ubuntu-builder-security-20261128.lock /licenses/ubuntu-builder-security-20261128.lock
+RUN UBUNTU_SECURITY_ARCHIVE=https://archive.ubuntu.com/ubuntu sh /usr/local/bin/install-ubuntu-security-updates /licenses/ubuntu-builder-security-20261128.lock /etc/ssl/certs/ca-certificates.crt
+
 ENTRYPOINT ["./scripts/entry"]
 CMD ["ci"]

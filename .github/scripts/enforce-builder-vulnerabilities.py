@@ -4,8 +4,8 @@ import sys
 from pathlib import Path
 
 REPOSITORY = "PastureStack/compose-cli"
-HEADER_VERSION = "7.0.0-43.43"
-HEADER_PURL = "pkg:deb/ubuntu/linux-libc-dev@7.0.0-43.43?arch=amd64&distro=ubuntu-26.04"
+HEADER_VERSION = "7.0.0-44.44"
+HEADER_PURL = "pkg:deb/ubuntu/linux-libc-dev@7.0.0-44.44?arch=amd64&distro=ubuntu-26.04"
 
 
 def violations(report, ledger, boundary, headers):
@@ -27,6 +27,12 @@ def violations(report, ledger, boundary, headers):
     if (headers.get("package") != "linux-libc-dev"
             or headers.get("version") != HEADER_VERSION or headers.get("purl") != HEADER_PURL):
         raise ValueError("Changed exact header review")
+    kernel_review = headers.get("kernelImplementationReview44", {})
+    if kernel_review and (kernel_review.get("status") != "EXACT_HEADER_ONLY_REVIEW_NATIVE_PROOF_REQUIRED"
+            or kernel_review.get("packageSha256") != "b1bd69037483894be260e934503e8c99debebb6d622e3d5010e79fea4108ee43"
+            or len(kernel_review.get("ids", {})) != 153
+            or any(v not in ("HIGH", "CRITICAL") for v in kernel_review["ids"].values())):
+        raise ValueError("Invalid exact kernel implementation review")
     refresh = headers.get("mediumRefresh", {})
     refreshed = {}
     for entry in refresh.get("entries", []):
@@ -79,6 +85,10 @@ def violations(report, ledger, boundary, headers):
                             "kernel_images": False, "kernel_modules": False}
                 if boundary != expected:
                     raise ValueError("Missing exact installed header-only proof")
+                if (not fixed and kernel_review.get("ids", {}).get(key[0]) == finding.get("Severity")
+                        and finding.get("Severity") in ("HIGH", "CRITICAL")
+                        and "In the Linux kernel" in finding.get("Description", "")):
+                    continue
                 if (not fixed and key[0] in headers.get("ids", [])
                         and key[2] == HEADER_VERSION and key[3] == HEADER_PURL
                         and (key[0] not in refreshed and key[0] not in medium_only
