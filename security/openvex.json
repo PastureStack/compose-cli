@@ -11,12 +11,12 @@
       },
       "products": [
         {
-          "@id": "pkg:golang/golang.org/x/crypto@v0.56.0"
+          "@id": "pkg:golang/golang.org/x/crypto@v0.59.0"
         }
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "GO-2026-5932 is limited to the discontinued golang.org/x/crypto/openpgp package. This repository uses maintained bcrypt and scrypt packages through Sprig. The complete package graph and vendored sources contain no openpgp package, enforced by the source gate. The v0.56.0 dependency update also resolves the module-level SSH advisories CVE-2026-56855 and CVE-2026-78662 without adding SSH or OpenPGP imports."
+      "impact_statement": "GO-2026-5932 is limited to the discontinued golang.org/x/crypto/openpgp package. This repository uses maintained bcrypt and scrypt packages through Sprig. The complete package graph and vendored sources contain no openpgp package, enforced by the source gate. The v0.59.0 dependency update also resolves the module-level SSH advisories CVE-2026-56855 and CVE-2026-78662 without adding SSH or OpenPGP imports."
     }
   ]
 }

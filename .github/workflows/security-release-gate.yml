@@ -20,9 +20,9 @@ jobs:
     timeout-minutes: 75
     env:
       DAPPER_IMAGE: pasturestack/compose-cli-dapper:${{ github.sha }}
-      TRIVY_IMAGE: aquasec/trivy:0.74.0@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
-      VERSION_OVERRIDE: 0.14.46
-      PLATFORM_COMPAT_JAR_URL: https://api.github.com/repos/PastureStack/orchestration-engine/releases/assets/503322721
+      TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+      VERSION_OVERRIDE: 0.14.47
+      PLATFORM_COMPAT_JAR_URL: https://github.com/PastureStack/orchestration-engine/releases/download/v0.183.281/orchestration-engine-0.183.281.jar
       PLATFORM_COMPAT_JAR_SHA256: da2a8a51562ed16e296f7e29e99482bb44042ff0834cca679bbe01d951ba1682
 
     steps:
@@ -71,7 +71,7 @@ jobs:
           }
 
           run_ci
-          artifact="dist/artifacts/compose-executor-0.14.46-linux-amd64.gz"
+          artifact="dist/artifacts/compose-executor-0.14.47-linux-amd64.gz"
           test -s "$artifact"
           cp "$artifact" /tmp/compose-executor-first.gz
 
@@ -83,7 +83,7 @@ jobs:
           mkdir -p evidence/product
           gzip -cd "$artifact" > evidence/product/compose-executor
           chmod +x evidence/product/compose-executor
-          evidence/product/compose-executor --version | grep -F '0.14.46' >/dev/null
+          evidence/product/compose-executor --version | grep -F '0.14.47' >/dev/null
           cp "$artifact" evidence/
           (
             cd evidence
@@ -223,6 +223,7 @@ jobs:
               ]
             }' > evidence/dapper.openvex.json
 
+          python3 .github/scripts/test_observed_dispositions.py
           jq -r '
             .statements[]
             | .vulnerability.name as $id
@@ -236,7 +237,9 @@ jobs:
               | [.VulnerabilityID, .PkgIdentifier.PURL]
               | @tsv
             ' "$raw_report" | LC_ALL=C sort -u > /tmp/source-raw-findings.tsv
-            diff -u /tmp/source-vex.tsv /tmp/source-raw-findings.tsv
+            jq -n --rawfile reviewed /tmp/source-vex.tsv --rawfile observed /tmp/source-raw-findings.tsv \
+              '{reviewed:$reviewed,observed:$observed}' \
+              | python3 .github/scripts/verify-observed-dispositions.py
           done
           test "$(jq '.statements | length' evidence/dapper.openvex.json)" \
             -eq "$(wc -l < /tmp/dapper-critical-high.tsv)"

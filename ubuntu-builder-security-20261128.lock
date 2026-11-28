@@ -1,0 +1,22 @@
+# Official signed Resolute security fixes; upgrade installed packages only.
+binutils=2.46-3ubuntu2.1
+binutils-common=2.46-3ubuntu2.1
+binutils-x86-64-linux-gnu=2.46-3ubuntu2.1
+libbinutils=2.46-3ubuntu2.1
+libctf-nobfd0=2.46-3ubuntu2.1
+libctf0=2.46-3ubuntu2.1
+libexpat1=2.7.4-1ubuntu0.3
+libgprofng0=2.46-3ubuntu2.1
+libgssapi-krb5-2=1.22.1-2ubuntu4.3
+libk5crypto3=1.22.1-2ubuntu4.3
+libkrb5-3=1.22.1-2ubuntu4.3
+libkrb5support0=1.22.1-2ubuntu4.3
+libsframe3=2.46-3ubuntu2.1
+
+# CVE-2026-96674: same-series official ALSA fixes required by the existing JRE.
+libasound2-data=1.2.15.3-1ubuntu1.2
+libasound2t64=1.2.15.3-1ubuntu1.2
+
+# Current official X11 fixes for existing JRE dependencies.
+libxi6=2:1.8.2-2ubuntu0.26.04.1
+libxrender1=1:0.9.12-1ubuntu0.26.04.1
