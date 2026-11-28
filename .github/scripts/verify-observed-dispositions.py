@@ -3,7 +3,7 @@
 Scanner databases may stop reporting patched packages. An absent historical
 finding does not authorize any new finding, package version or package URL.
 """
-from pathlib import Path
+import json
 import sys
 
 
@@ -22,6 +22,9 @@ def verify(reviewed, observed):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
-        raise SystemExit('Expected reviewed and observed TSV files')
-    verify(Path(sys.argv[1]).read_text(), Path(sys.argv[2]).read_text())
+    if len(sys.argv) != 1:
+        raise SystemExit('Expected disposition text through stdin')
+    data = json.load(sys.stdin)
+    if set(data) != {'reviewed', 'observed'}:
+        raise SystemExit('Expected reviewed and observed disposition text')
+    verify(data['reviewed'], data['observed'])

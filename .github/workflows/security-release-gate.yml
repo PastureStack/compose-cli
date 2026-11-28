@@ -237,7 +237,9 @@ jobs:
               | [.VulnerabilityID, .PkgIdentifier.PURL]
               | @tsv
             ' "$raw_report" | LC_ALL=C sort -u > /tmp/source-raw-findings.tsv
-            python3 .github/scripts/verify-observed-dispositions.py /tmp/source-vex.tsv /tmp/source-raw-findings.tsv
+            jq -n --rawfile reviewed /tmp/source-vex.tsv --rawfile observed /tmp/source-raw-findings.tsv \
+              '{reviewed:$reviewed,observed:$observed}' \
+              | python3 .github/scripts/verify-observed-dispositions.py
           done
           test "$(jq '.statements | length' evidence/dapper.openvex.json)" \
             -eq "$(wc -l < /tmp/dapper-critical-high.tsv)"
