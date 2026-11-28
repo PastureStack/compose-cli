@@ -12604,6 +12604,66 @@
       "vendorEvidenceSha256": "0d9af26374ecaa4b92684bea836be4a709179c769982bb7e9dfd05d844c5cead",
       "checkedAt": "2026-11-29",
       "reason": "Canonical Ubuntu Resolute systemd: deferred 2026-11-13. No official compatible released fix; builder package tracked, not an assertion of unreachability."
+    },
+    {
+      "id": "CVE-2026-93541",
+      "package": "libxi6",
+      "version": "2:1.8.2-2ubuntu0.26.04.1",
+      "purl": "pkg:deb/ubuntu/libxi6@1.8.2-2ubuntu0.26.04.1?arch=amd64&distro=ubuntu-26.04&epoch=2",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-93541.json",
+      "vendorEvidenceSha256": "06df43412383d40f8b9dc25404accf12379d7e865a5ab3475c11ac1c835603cd",
+      "checkedAt": "2026-11-29",
+      "reason": "Canonical Ubuntu Resolute libxi: needed . No official compatible released fix; builder package tracked, not an assertion of unreachability."
+    },
+    {
+      "id": "CVE-2026-93544",
+      "package": "libxi6",
+      "version": "2:1.8.2-2ubuntu0.26.04.1",
+      "purl": "pkg:deb/ubuntu/libxi6@1.8.2-2ubuntu0.26.04.1?arch=amd64&distro=ubuntu-26.04&epoch=2",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-93544.json",
+      "vendorEvidenceSha256": "a66925f2a6aba13c9fe96bbb24509d89e2c16eb45978071a4dc4e3dde228ec0b",
+      "checkedAt": "2026-11-29",
+      "reason": "Canonical Ubuntu Resolute libxi: needed . No official compatible released fix; builder package tracked, not an assertion of unreachability."
+    },
+    {
+      "id": "CVE-2026-93545",
+      "package": "libxi6",
+      "version": "2:1.8.2-2ubuntu0.26.04.1",
+      "purl": "pkg:deb/ubuntu/libxi6@1.8.2-2ubuntu0.26.04.1?arch=amd64&distro=ubuntu-26.04&epoch=2",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-93545.json",
+      "vendorEvidenceSha256": "c49297b573090f4eab6321b003df24544ca23d2a0cdf06cc89549e289bda901e",
+      "checkedAt": "2026-11-29",
+      "reason": "Canonical Ubuntu Resolute libxi: needed . No official compatible released fix; builder package tracked, not an assertion of unreachability."
+    },
+    {
+      "id": "CVE-2026-94281",
+      "package": "libxi6",
+      "version": "2:1.8.2-2ubuntu0.26.04.1",
+      "purl": "pkg:deb/ubuntu/libxi6@1.8.2-2ubuntu0.26.04.1?arch=amd64&distro=ubuntu-26.04&epoch=2",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-94281.json",
+      "vendorEvidenceSha256": "dfa8f88e4b9a54d95ce01215e975d619252b4064b0470d0fbad72d7920f7725b",
+      "checkedAt": "2026-11-29",
+      "reason": "Canonical Ubuntu Resolute libxi: needed . No official compatible released fix; builder package tracked, not an assertion of unreachability."
+    },
+    {
+      "id": "CVE-2026-94282",
+      "package": "libxi6",
+      "version": "2:1.8.2-2ubuntu0.26.04.1",
+      "purl": "pkg:deb/ubuntu/libxi6@1.8.2-2ubuntu0.26.04.1?arch=amd64&distro=ubuntu-26.04&epoch=2",
+      "severity": "MEDIUM",
+      "status": "no_official_fix",
+      "officialEvidence": "https://ubuntu.com/security/cves/CVE-2026-94282.json",
+      "vendorEvidenceSha256": "3f70853ddbdd3d5038974755d2a5374203ef7a4584d6f16e5fdcc8c195011fcc",
+      "checkedAt": "2026-11-29",
+      "reason": "Canonical Ubuntu Resolute libxi: needed . No official compatible released fix; builder package tracked, not an assertion of unreachability."
     }
   ]
 }
