@@ -68,7 +68,10 @@ The inherited project remains licensed under [Apache License 2.0](LICENSE). Copy
 
 ## Toolchain security
 
-Maintained Go builds select the patched Go 1.27.4 compiler without raising the existing Go language requirement. Ubuntu build/runtime stages apply the checksum-pinned `ca-certificates 20260816ubuntu0.26.04.1` security package after their frozen APT baseline; the final trust store and installed version are verified. Python tooling uses the patched pip/CA path; CI interpreter pins remain on the Python 3.14 series. Release artifacts must pass the repository's existing checks before publication.
+Build and runtime versions are checksum-pinned in the build recipe. Release
+checks verify the actual executable dependencies, package inventory and SBOM;
+source declarations alone do not establish installed versions. Raw scan reports
+and the exact vendor-unfixed review ledger remain part of the release evidence.
 # Python installer security rebuild
 
 The disposable Dapper image rebuilds pip `26.2.2+pasturestack.2` from checksum-pinned official inputs using upstream vendoring and the original urllib3 patches. The reviewed changes use released urllib3 `2.8.0` and msgpack `1.2.3`; this is a local security rebuild, not a new official PyPA release. The expected wheel SHA-256 is `2aef7c341eef310645ab56455f5789de2819463b25fa70151954e1d208d2db36`. Ubuntu's Python ABI is retained. The image tests live pip, available ensurepip/new-venv seeds, virtualenv, streaming limits, and trusted/untrusted TLS. See `scripts/pip-security/README.md` for source and license evidence.
